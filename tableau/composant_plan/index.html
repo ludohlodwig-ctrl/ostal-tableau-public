@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Plan interactif – Ostal Tableau</title>
+<style>
+  html, body { margin: 0; padding: 0; font-family: "Segoe UI", Arial, sans-serif; background: transparent; }
+  #barre { display: flex; gap: 12px; align-items: center; padding: 4px 2px 8px; font-size: 13px; color: #444; }
+  #etat { color: #2a8a6e; font-weight: 600; }
+  #cadre { border: 1px solid #ddd; border-radius: 8px; overflow: hidden; background: #fff; }
+  svg { display: block; width: 100%; height: auto; touch-action: none; user-select: none; }
+  .symbole { cursor: grab; }
+  .symbole.actif { cursor: grabbing; opacity: 0.85; }
+  .symbole:hover .halo { stroke: #f0b429; stroke-width: 2; }
+</style>
+</head>
+<body>
+<div id="barre"><span>Glisse les symboles à leur place. Les positions sont enregistrées avec le projet.</span><span id="etat"></span></div>
+<div id="cadre"><svg id="plan" xmlns="http://www.w3.org/2000/svg"></svg></div>
+<script>
+"use strict";
+const NS = "http://www.w3.org/2000/svg";
+const svg = document.getElementById("plan");
+const etat = document.getElementById("etat");
+let donnees = null;
+let positions = {};
+
+function envoyer(type, contenu) {
+  window.parent.postMessage(Object.assign({ isStreamlitMessage: true, type: type }, contenu || {}), "*");
+}
+function hauteur() { envoyer("streamlit:setFrameHeight", { height: document.body.scrollHeight + 6 }); }
+
+function el(nom, attrs, parent) {
+  const e = document.createElementNS(NS, nom);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function texte(parent, x, y, contenu, taille, couleur, gras, ancre) {
+  const t = el("text", { x: x, y: y, "font-size": taille, fill: couleur || "#333", "text-anchor": ancre || "middle",
+                         "font-family": "Segoe UI, Arial, sans-serif", "font-weight": gras ? "bold" : "normal" }, parent);
+  t.textContent = contenu;
+  return t;
+}
+
+function dessinerSymbole(s) {
+  const g = el("g", { class: "symbole", transform: `translate(${s.x},${s.y})` });
+  g.dataset.id = s.id;
+  const w = s.largeur, cx = w / 2, cy = 12, c = s.couleur;
+  el("rect", { class: "halo", x: 0, y: -2, width: w, height: 38, rx: 5, fill: "transparent", stroke: "none" }, g);
+  if (s.genre === "prise") {
+    el("circle", { cx: cx, cy: cy, r: 9, fill: "#fff", stroke: c, "stroke-width": 1.6 }, g);
+    el("circle", { cx: cx - 3.5, cy: cy, r: 1.6, fill: c }, g);
+    el("circle", { cx: cx + 3.5, cy: cy, r: 1.6, fill: c }, g);
+    el("line", { x1: cx, y1: cy - 9, x2: cx, y2: cy - 6, stroke: c, "stroke-width": 1.6 }, g);
+  } else if (s.genre === "lumiere") {
+    const d = 6.4;
+    el("circle", { cx: cx, cy: cy, r: 9, fill: "#fffbe6", stroke: c, "stroke-width": 1.6 }, g);
+    el("line", { x1: cx - d, y1: cy - d, x2: cx + d, y2: cy + d, stroke: c, "stroke-width": 1.6 }, g);
+    el("line", { x1: cx - d, y1: cy + d, x2: cx + d, y2: cy - d, stroke: c, "stroke-width": 1.6 }, g);
+  } else if (s.genre === "appareil") {
+    el("rect", { x: 3, y: cy - 10, width: w - 6, height: 20, rx: 4, fill: "#fff", stroke: c, "stroke-width": 1.6 }, g);
+    texte(g, cx, cy + 4, s.texte, 10, c, true);
+  } else {
+    const lib = { rj45: "RJ", tv: "TV", poe: "PoE" }[s.genre] || "?";
+    el("rect", { x: cx - 11, y: cy - 9, width: 22, height: 18, rx: 3, fill: "#eef8f4", stroke: c, "stroke-width": 1.6 }, g);
+    texte(g, cx, cy + 3.5, lib, 8.5, c, true);
+  }
+  if (["prise", "lumiere", "appareil"].includes(s.genre)) texte(g, cx, 32, s.etiquette, 8.5, "#555");
+  return g;
+}
+
+function dessiner() {
+  while (svg.firstChild) svg.removeChild(svg.firstChild);
+  const d = donnees;
+  svg.setAttribute("viewBox", `0 0 ${d.largeur} ${d.hauteur}`);
+  el("rect", { x: 0, y: 0, width: d.largeur, height: d.hauteur, fill: "#fff" }, svg);
+  if (d.image) {
+    el("image", { href: d.image.donnees, x: d.image.x, y: d.image.y, width: d.image.largeur, height: d.image.hauteur,
+                  preserveAspectRatio: "xMidYMid meet", opacity: 0.85 }, svg);
+  }
+  if (d.afficher_pieces) {
+    for (const p of d.pieces) {
+      el("rect", { x: p.x, y: p.y, width: p.largeur, height: p.hauteur, fill: d.image ? "none" : "#fcfcfc",
+                   stroke: "#444", "stroke-width": 2.5 }, svg);
+      texte(svg, p.x + 10, p.y + 20, p.nom, 12.5, "#222", true, "start");
+    }
+  }
+  for (const s of d.symboles) {
+    const pos = positions[s.id];
+    if (pos) { s.x = pos[0]; s.y = pos[1]; }
+    svg.appendChild(dessinerSymbole(s));
+  }
+  hauteur();
+}
+
+// ---------- glisser-déposer
+let enCours = null;
+function point(evt) {
+  const p = svg.createSVGPoint();
+  p.x = evt.clientX; p.y = evt.clientY;
+  return p.matrixTransform(svg.getScreenCTM().inverse());
+}
+svg.addEventListener("pointerdown", (evt) => {
+  const g = evt.target.closest(".symbole");
+  if (!g) return;
+  const s = donnees.symboles.find((x) => x.id === g.dataset.id);
+  const p = point(evt);
+  enCours = { g: g, s: s, dx: p.x - s.x, dy: p.y - s.y };
+  g.classList.add("actif");
+  svg.appendChild(g);                     // au premier plan
+  g.setPointerCapture(evt.pointerId);
+  evt.preventDefault();
+});
+svg.addEventListener("pointermove", (evt) => {
+  if (!enCours) return;
+  const p = point(evt);
+  const s = enCours.s;
+  s.x = Math.max(0, Math.min(donnees.largeur - s.largeur, p.x - enCours.dx));
+  s.y = Math.max(0, Math.min(donnees.hauteur - 36, p.y - enCours.dy));
+  enCours.g.setAttribute("transform", `translate(${s.x},${s.y})`);
+});
+function finir() {
+  if (!enCours) return;
+  enCours.g.classList.remove("actif");
+  positions[enCours.s.id] = [Math.round(enCours.s.x), Math.round(enCours.s.y)];
+  enCours = null;
+  etat.textContent = "Position enregistrée ✓";
+  setTimeout(() => { etat.textContent = ""; }, 1500);
+  envoyer("streamlit:setComponentValue", { value: { positions: positions }, dataType: "json" });
+}
+svg.addEventListener("pointerup", finir);
+svg.addEventListener("pointercancel", finir);
+
+// ---------- échanges avec Streamlit
+window.addEventListener("message", (evt) => {
+  const m = evt.data;
+  if (!m || m.type !== "streamlit:render" || enCours) return;
+  donnees = m.args.donnees;
+  positions = Object.assign({}, m.args.positions || {});
+  dessiner();
+});
+window.addEventListener("resize", hauteur);
+envoyer("streamlit:componentReady", { apiVersion: 1 });
+</script>
+</body>
+</html>

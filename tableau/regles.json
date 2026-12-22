@@ -1,0 +1,596 @@
+{
+  "_avertissement": "Valeurs usuelles tirées de la NF C 15-100 (série 2024, NF C 15-100-10 pour le logement). À VÉRIFIER dans le texte officiel avant toute réalisation. Ce fichier est modifiable : chaque règle peut être corrigée sans toucher au code.",
+  "version_norme": "NF C 15-100-10 (2024)",
+  "max_circuits_par_id": 8,
+  "min_id": 2,
+  "tension_mono": 230,
+  "resistivite_cuivre": 0.0225,
+  "chute_tension_max_pct": {
+    "eclairage": 3,
+    "autres": 5
+  },
+  "sections_disponibles": [
+    1.5,
+    2.5,
+    4,
+    6,
+    10,
+    16
+  ],
+  "calibres_disponibles": [
+    2,
+    10,
+    16,
+    20,
+    25,
+    32,
+    40
+  ],
+  "section_par_calibre": {
+    "2": 1.5,
+    "10": 1.5,
+    "16": 1.5,
+    "20": 2.5,
+    "25": 4,
+    "32": 6,
+    "40": 10
+  },
+  "calibres_id": [
+    40,
+    63
+  ],
+  "abonnements_kva": {"6": 30, "9": 45, "12": 60},
+  "modules_par_rangee": 13,
+  "reserve_pct": 20,
+  "marge_cables_pct": 10,
+  "couronne_fils_m": 100,
+  "chauffage_par_puissance": [
+    [
+      2250,
+      10,
+      1.5
+    ],
+    [
+      3500,
+      16,
+      1.5
+    ],
+    [
+      4500,
+      20,
+      2.5
+    ],
+    [
+      5750,
+      25,
+      4
+    ],
+    [
+      7250,
+      32,
+      6
+    ]
+  ],
+  "appareils": {
+    "eclairage": {
+      "nom": "Éclairage",
+      "mode": "partage",
+      "calibre": 16,
+      "section": 1.5,
+      "max_points": 8,
+      "unite": "points lumineux",
+      "diff": "AC",
+      "famille": "eclairage",
+      "facteur": 0.3,
+      "puissance_par_point": 20,
+      "note": "Au moins 2 circuits d'éclairage par logement, idéalement sur 2 différentiels différents. Puissance comptée pour un éclairage LED (20 W par point).",
+      "court": "Éclairage"
+    },
+    "prises_16": {
+      "nom": "Prises 16 A (1,5 mm²)",
+      "mode": "partage",
+      "calibre": 16,
+      "section": 1.5,
+      "max_points": 8,
+      "unite": "prises",
+      "diff": "AC",
+      "famille": "prises",
+      "facteur": 0.3,
+      "court": "Prises"
+    },
+    "prises_20": {
+      "nom": "Prises 20 A (2,5 mm²)",
+      "mode": "partage",
+      "calibre": 20,
+      "section": 2.5,
+      "max_points": 12,
+      "unite": "prises",
+      "diff": "AC",
+      "famille": "prises",
+      "facteur": 0.3,
+      "court": "Prises"
+    },
+    "prises_cuisine": {
+      "nom": "Prises plan de travail cuisine",
+      "mode": "partage",
+      "calibre": 20,
+      "section": 2.5,
+      "max_points": 6,
+      "unite": "prises",
+      "diff": "AC",
+      "famille": "prises",
+      "facteur": 0.4,
+      "court": "Prises cuisine"
+    },
+    "plaque": {
+      "nom": "Plaque de cuisson / cuisinière",
+      "mode": "specialise",
+      "calibre": 32,
+      "section": 6,
+      "diff": "A",
+      "famille": "autres",
+      "facteur": 0.6,
+      "puissance_defaut": 7000,
+      "court": "Plaque"
+    },
+    "four": {
+      "nom": "Four",
+      "mode": "specialise",
+      "calibre": 20,
+      "section": 2.5,
+      "diff": "AC",
+      "famille": "autres",
+      "facteur": 0.6,
+      "puissance_defaut": 3000,
+      "court": "Four"
+    },
+    "lave_linge": {
+      "nom": "Lave-linge",
+      "mode": "specialise",
+      "calibre": 20,
+      "section": 2.5,
+      "diff": "A",
+      "famille": "autres",
+      "facteur": 0.6,
+      "puissance_defaut": 2200,
+      "court": "Lave-linge"
+    },
+    "lave_vaisselle": {
+      "nom": "Lave-vaisselle",
+      "mode": "specialise",
+      "calibre": 20,
+      "section": 2.5,
+      "diff": "AC",
+      "famille": "autres",
+      "facteur": 0.6,
+      "puissance_defaut": 2200,
+      "note": "Type A conseillé par de nombreux fabricants.",
+      "court": "Lave-vaiss."
+    },
+    "seche_linge": {
+      "nom": "Sèche-linge",
+      "mode": "specialise",
+      "calibre": 20,
+      "section": 2.5,
+      "diff": "AC",
+      "famille": "autres",
+      "facteur": 0.6,
+      "puissance_defaut": 2500,
+      "note": "Type A conseillé par de nombreux fabricants.",
+      "court": "Sèche-linge"
+    },
+    "chauffe_eau": {
+      "nom": "Chauffe-eau électrique",
+      "mode": "specialise",
+      "calibre": 20,
+      "section": 2.5,
+      "diff": "AC",
+      "famille": "autres",
+      "facteur": 1.0,
+      "puissance_defaut": 2400,
+      "note": "Prévoir un contacteur heures creuses (2 modules).",
+      "court": "Chauffe-eau"
+    },
+    "congelateur": {
+      "nom": "Congélateur",
+      "mode": "specialise",
+      "calibre": 20,
+      "section": 2.5,
+      "diff": "AC",
+      "famille": "autres",
+      "facteur": 0.3,
+      "puissance_defaut": 300,
+      "note": "Conseillé : différentiel séparé ou type « Hpi / SI » pour ne pas perdre le congélateur lors d'un déclenchement.",
+      "court": "Congél."
+    },
+    "vmc": {
+      "nom": "VMC",
+      "mode": "specialise",
+      "calibre": 2,
+      "section": 1.5,
+      "diff": "AC",
+      "famille": "autres",
+      "facteur": 1.0,
+      "puissance_defaut": 50,
+      "court": "VMC",
+      "regroupable": true
+    },
+    "ascenseur": {
+      "nom": "Ascenseur / plateforme élévatrice",
+      "mode": "specialise",
+      "calibre": 20,
+      "section": 2.5,
+      "diff": "A",
+      "famille": "autres",
+      "facteur": 0.3,
+      "puissance_defaut": 2200,
+      "note": "Circuit dédié. Suivre en priorité la notice du fabricant (puissance, calibre, type de différentiel, éclairage et alarme de la cabine).",
+      "court": "Ascenseur"
+    },
+    "onduleur_pv": {
+      "nom": "Onduleur photovoltaïque",
+      "mode": "specialise",
+      "calibre": 32,
+      "section": 6,
+      "diff": "A",
+      "famille": "autres",
+      "facteur": 0,
+      "puissance_defaut": 0,
+      "note": "Circuit de production (onduleur de 6 kVA environ ≈ 26 A) : il ne compte pas dans la consommation. Coffret AC près de l'onduleur (sectionneur, différentiel 30 mA de type A, ou B si la notice de l'onduleur l'exige), parafoudre conseillé. Calibre et section à confirmer selon la puissance de l'onduleur et la longueur du câble (guide UTE C 15-712-1). Le routeur solaire se branche sur le circuit du chauffe-eau.",
+      "court": "Solaire"
+    },
+    "portail": {
+      "nom": "Portail motorisé",
+      "mode": "specialise",
+      "calibre": 16,
+      "section": 2.5,
+      "diff": "A",
+      "famille": "autres",
+      "facteur": 0.3,
+      "puissance_defaut": 300,
+      "note": "Circuit dédié jusqu'au moteur du portail : câble U1000 R2V dans une gaine enterrée rouge (TPC) à 50 cm de profondeur, grillage avertisseur rouge au-dessus. La section dépend de la distance : 2,5 mm² convient en général, à vérifier avec la chute de tension calculée. Le câble réseau du visiophone passe dans une gaine verte séparée.",
+      "court": "Portail"
+    },
+    "pont_elevateur": {
+      "nom": "Pont élévateur 2 colonnes (230 V)",
+      "mode": "specialise",
+      "calibre": 20,
+      "section": 2.5,
+      "diff": "A",
+      "famille": "autres",
+      "facteur": 0.3,
+      "puissance_defaut": 2200,
+      "note": "Circuit dédié jusqu'au coffret du pont (moteur monophasé de 2,2 kW environ). Disjoncteur courbe D si la notice le demande (fort courant au démarrage du moteur). Le pont s'ancre dans une dalle béton d'au moins 15 à 20 cm : suivre la notice du fabricant pour la dalle, la hauteur sous plafond et le contrôle annuel.",
+      "court": "Pont"
+    },
+    "compresseur": {
+      "nom": "Compresseur d'air (230 V)",
+      "mode": "specialise",
+      "calibre": 20,
+      "section": 2.5,
+      "diff": "A",
+      "famille": "autres",
+      "facteur": 0.5,
+      "puissance_defaut": 2200,
+      "note": "Circuit dédié (moteur de 2,2 kW environ, 3 CV). Disjoncteur courbe D si la notice le demande : le démarrage du moteur appelle un fort courant. À placer dans un local aéré, loin du poste à souder.",
+      "court": "Compresseur"
+    },
+    "poste_souder": {
+      "nom": "Prise 32 A (poste à souder)",
+      "mode": "specialise",
+      "calibre": 32,
+      "section": 6,
+      "diff": "A",
+      "famille": "autres",
+      "facteur": 0.3,
+      "puissance_defaut": 4000,
+      "note": "Prise 32 A dédiée en 6 mm² pour un poste à souder 230 V (inverter MIG ou arc). Un petit poste inverter peut se contenter d'une prise 20 A : voir la notice (courant absorbé maximal). Extincteur à poudre et aspirateur de fumées à côté.",
+      "court": "Soudure"
+    },
+    "eau_pluie": {
+      "nom": "Récupération d'eau de pluie (pompe)",
+      "mode": "specialise",
+      "calibre": 16,
+      "section": 2.5,
+      "diff": "A",
+      "famille": "autres",
+      "facteur": 0.3,
+      "puissance_defaut": 900,
+      "note": "Circuit dédié pour la centrale de l'eau de pluie (pompe et bascule automatique sur l'eau de ville quand la cuve est vide), prise ou sortie de câble à côté. Une pompe immergée dans la cuve enterrée prend son câble dans une gaine rouge jusqu'à la cuve. Suivre la notice du fabricant.",
+      "court": "Eau de pluie"
+    },
+    "serveur": {
+      "nom": "Serveur informatique (NAS) + onduleur",
+      "mode": "specialise",
+      "calibre": 16,
+      "section": 2.5,
+      "diff": "A",
+      "famille": "autres",
+      "facteur": 1,
+      "puissance_defaut": 300,
+      "note": "Circuit dédié pour le serveur ou le NAS et son onduleur (batterie de secours), à côté du coffret de communication. Allumé en permanence : il compte entièrement dans la puissance. Le parafoudre du tableau protège aussi ce matériel.",
+      "court": "Serveur"
+    },
+    "aspiration": {
+      "nom": "Aspiration centralisée",
+      "mode": "specialise",
+      "calibre": 16,
+      "section": 2.5,
+      "diff": "AC",
+      "famille": "autres",
+      "facteur": 0.3,
+      "puissance_defaut": 1800,
+      "note": "Centrale d'aspiration (moteur 1,5 à 2 kW) sur son propre circuit 16 A, prise ou sortie de câble près de la centrale. Les prises d'aspiration ne sont reliées que par un fil basse tension qui démarre le moteur : aucun circuit électrique pour elles. Suivre la notice du fabricant.",
+      "court": "Aspiration"
+    },
+    "volets": {
+      "nom": "Volets roulants",
+      "mode": "specialise",
+      "calibre": 16,
+      "section": 1.5,
+      "diff": "AC",
+      "famille": "autres",
+      "facteur": 0.3,
+      "puissance_defaut": 150,
+      "note": "Puissance par volet (moteur tubulaire courant ≈ 150 W). Tous les volets d'un même circuit sont regroupés sur un disjoncteur 16 A.",
+      "court": "Volets",
+      "regroupable": true
+    },
+    "prise_exterieure": {
+      "nom": "Prise extérieure",
+      "mode": "specialise",
+      "calibre": 16,
+      "section": 1.5,
+      "diff": "AC",
+      "famille": "autres",
+      "facteur": 0.3,
+      "puissance_defaut": 2000,
+      "note": "Circuit dédié. Vérifier l'indice de protection (IP) de la prise.",
+      "court": "Prise ext."
+    },
+    "chauffage": {
+      "nom": "Chauffage électrique (radiateurs)",
+      "mode": "chauffage",
+      "diff": "AC",
+      "famille": "autres",
+      "facteur": 1.0,
+      "puissance_defaut": 3000,
+      "note": "Calibre déterminé par la puissance totale des radiateurs du circuit.",
+      "court": "Chauffage"
+    },
+    "pac": {
+      "nom": "Pompe à chaleur / climatisation",
+      "mode": "puissance",
+      "diff": "F",
+      "famille": "autres",
+      "facteur": 1.0,
+      "puissance_defaut": 3000,
+      "note": "Type F recommandé (variateur de vitesse). Suivre en priorité la notice du fabricant.",
+      "court": "PAC"
+    },
+    "pompe_piscine": {
+      "nom": "Pompe de piscine",
+      "mode": "puissance",
+      "diff": "F",
+      "famille": "autres",
+      "facteur": 1.0,
+      "puissance_defaut": 1100,
+      "note": "Type F recommandé si pompe à vitesse variable.",
+      "court": "Piscine"
+    },
+    "irve_prise": {
+      "nom": "Prise renforcée véhicule électrique (3,7 kW)",
+      "mode": "specialise",
+      "calibre": 20,
+      "section": 2.5,
+      "diff": "A",
+      "id_dedie": true,
+      "famille": "autres",
+      "facteur": 1.0,
+      "puissance_defaut": 3700,
+      "note": "Différentiel type A ou F en monophasé. Suivre la notice de la prise.",
+      "court": "Prise VE"
+    },
+    "irve_borne": {
+      "nom": "Borne de recharge 7,4 kW",
+      "mode": "specialise",
+      "calibre": 40,
+      "section": 10,
+      "diff": "A",
+      "id_dedie": true,
+      "famille": "autres",
+      "facteur": 1.0,
+      "puissance_defaut": 7400,
+      "note": "Vérifier que la borne intègre la détection de courant continu 6 mA ; sinon type B ou RDC-DD. Suivre la notice du fabricant.",
+      "court": "Borne VE"
+    },
+    "autre": {
+      "nom": "Autre appareil (calcul par puissance)",
+      "mode": "puissance",
+      "diff": "AC",
+      "famille": "autres",
+      "facteur": 1.0,
+      "puissance_defaut": 2000,
+      "note": "Calibre calculé à partir de la puissance indiquée. Vérifier la notice de l'appareil.",
+      "court": "Divers"
+    },
+    "plaque_tri": {
+      "nom": "Plaque de cuisson triphasée",
+      "mode": "specialise",
+      "calibre": 20,
+      "section": 2.5,
+      "diff": "A",
+      "triphase": true,
+      "famille": "autres",
+      "facteur": 0.6,
+      "puissance_defaut": 7200,
+      "note": "Raccordement en 400 V (3P+N). Vérifier la notice : certaines plaques se raccordent sur 2 phases.",
+      "court": "Plaque tri"
+    },
+    "irve_borne_tri": {
+      "nom": "Borne de recharge 11 kW triphasée",
+      "mode": "specialise",
+      "calibre": 20,
+      "section": 6,
+      "diff": "B",
+      "id_dedie": true,
+      "triphase": true,
+      "famille": "autres",
+      "facteur": 1.0,
+      "puissance_defaut": 11000,
+      "note": "En triphasé : différentiel type B, ou type A si la borne intègre la détection de courant continu 6 mA. Section selon notice et longueur.",
+      "court": "Borne VE tri"
+    },
+    "pac_tri": {
+      "nom": "Pompe à chaleur triphasée",
+      "mode": "puissance",
+      "diff": "B",
+      "id_dedie": true,
+      "triphase": true,
+      "famille": "autres",
+      "facteur": 1.0,
+      "puissance_defaut": 9000,
+      "note": "Variateur triphasé : différentiel de type B, sur son propre interrupteur différentiel (NF C 15-100 de 2024). Suivre en priorité la notice du fabricant (calibre, courbe, type de différentiel).",
+      "court": "PAC tri"
+    },
+    "autre_tri": {
+      "nom": "Autre appareil triphasé (calcul par puissance)",
+      "mode": "puissance",
+      "diff": "AC",
+      "triphase": true,
+      "famille": "autres",
+      "facteur": 1.0,
+      "puissance_defaut": 6000,
+      "note": "Calibre calculé à partir de la puissance (400 V). Vérifier la notice de l'appareil.",
+      "court": "Divers tri"
+    },
+    "divisionnaire": {
+      "nom": "Départ vers tableau divisionnaire",
+      "mode": "depart",
+      "diff": "A",
+      "id_dedie": true,
+      "sensibilite_id": 300,
+      "selectif": true,
+      "famille": "autres",
+      "facteur": 1.0,
+      "court": "Divisionnaire",
+      "interne": true,
+      "note": "Départ protégé par un différentiel 300 mA sélectif (type S) ; la protection 30 mA des circuits est dans le tableau divisionnaire. Vérifier ce choix selon la configuration."
+    }
+  },
+  "tension_tri": 400,
+  "abonnements_kva_tri": {
+    "12": 0,
+    "15": 0,
+    "18": 0,
+    "24": 0,
+    "30": 0,
+    "36": 0
+  },
+  "desequilibre_max_pct": 30,
+  "modules": {
+    "id_2p": 2,
+    "id_4p": 4,
+    "disj_1p_n": 1,
+    "disj_3p_n": 4,
+    "contacteur": 2,
+    "parafoudre": 2,
+    "id_2p_s": 2,
+    "tete_divisionnaire": 2
+  },
+  "chute_max_depart_pct": 2,
+  "foisonnement_divisionnaire": 0.8,
+  "calibre_min_depart": 20,
+  "liaisons": {
+    "_avertissement": "Sections usuelles des liaisons dans le tableau (cuivre). À vérifier avec la notice des appareils et la NF C 15-100.",
+    "agcp_tableau_mm2": {"30": 10, "45": 10, "60": 16, "75": 16, "90": 25},
+    "id_mm2": {"25": 6, "40": 10, "63": 16},
+    "terre_principale_mm2": 16,
+    "parafoudre_mm2": 6
+  },
+  "minimums_pieces": {
+    "_avertissement": "Équipement minimal d'un logement neuf ou entièrement rénové (NF C 15-100). À vérifier ; modifiable ici.",
+    "Séjour": {
+      "prises": 5,
+      "seuil_base_m2": 20,
+      "par_tranche_m2": 4,
+      "points": 1,
+      "note": "5 prises jusqu'à 20 m², puis 1 de plus par tranche de 4 m² (Promotelec) ; prévoir aussi 2 prises près des RJ45 / TV."
+    },
+    "Chambre": {
+      "prises": 3,
+      "points": 1
+    },
+    "Bureau": {
+      "prises": 3,
+      "points": 1
+    },
+    "Salle à manger": {
+      "prises": 3,
+      "points": 1
+    },
+    "Cuisine": {
+      "prises": 6,
+      "prises_petite": 3,
+      "seuil_petite_m2": 4,
+      "prises_plan": 4,
+      "points": 1,
+      "note": "Prises du plan de travail sur un circuit dédié 20 A (6 au plus)."
+    },
+    "Salle de bain": {
+      "prises": 1,
+      "points": 1,
+      "note": "Aucune prise dans les volumes 0, 1 et 2."
+    },
+    "WC": {
+      "prises": 0,
+      "points": 1
+    },
+    "Entrée / couloir": {
+      "prises": 1,
+      "points": 1,
+      "seuil_min_m2": 4
+    },
+    "Garage / atelier": {
+      "prises": 1,
+      "points": 1,
+      "seuil_min_m2": 4
+    },
+    "Cellier / buanderie": {
+      "prises": 1,
+      "points": 1,
+      "seuil_min_m2": 4
+    },
+    "Extérieur": {
+      "prises": 0,
+      "points": 1,
+      "note": "Un point d'éclairage au-dessus de chaque accès."
+    },
+    "Gaine / sans exigence": {
+      "prises": 0,
+      "points": 0,
+      "note": "Gaine d'ascenseur, placard technique, vide sanitaire : pas de minimum (la cabine d'un ascenseur a son propre éclairage)."
+    },
+    "Autre": {
+      "prises": 1,
+      "points": 1,
+      "seuil_min_m2": 4
+    },
+    "_source": "Promotelec, fiche « NF C 15-100, la norme de référence » (13/10/2024, mise à jour 2026)"
+  },
+  "specialises_logement": {
+    "appareils": [
+      "four",
+      "lave_linge",
+      "lave_vaisselle",
+      "seche_linge",
+      "congelateur",
+      "prise_exterieure"
+    ],
+    "minimum": 3,
+    "cuisson": [
+      "plaque",
+      "plaque_tri"
+    ]
+  }
+}

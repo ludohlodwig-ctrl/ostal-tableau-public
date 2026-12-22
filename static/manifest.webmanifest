@@ -1,0 +1,16 @@
+{
+  "id": "/?app=ostal-tableau",
+  "name": "Ostal Tableau",
+  "short_name": "Tableau",
+  "description": "Tableau électrique, réseau et Consuel de la maison",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#B8860B",
+  "lang": "fr",
+  "icons": [
+    {"src": "/app/static/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/app/static/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+  ]
+}

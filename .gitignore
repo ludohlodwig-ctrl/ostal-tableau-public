@@ -1,0 +1,8 @@
+# Ostal Tableau : données et fichiers de travail (jamais suivis par git, pour que le portail puisse appliquer les correctifs)
+.venv/
+__pycache__/
+.pytest_cache/
+journal/
+.ostal_tableau.pid
+projets/*
+!projets/.gitkeep

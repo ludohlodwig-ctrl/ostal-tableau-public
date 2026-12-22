@@ -1,0 +1,122 @@
+{
+  "_avertissement": "Règles usuelles du réseau de communication du logement (NF C 15-100, partie communication ; guide UTE C 90-483 ; arrêté du 3 août 2016). À VÉRIFIER avant réalisation. Fichier modifiable sans toucher au code.",
+  "grades": {
+    "2TV": {
+      "nom": "Grade 2TV (1 Gbit/s)",
+      "cable": "Câble grade 2TV catégorie 6 (paire 7-8 écrantée pour la TV)",
+      "prise": "Prise RJ45 catégorie 6 blindée (STP)",
+      "connecteur": "Connecteur RJ45 catégorie 6 STP grade 2TV",
+      "cordon": "Cordon de brassage RJ45 catégorie 6 STP",
+      "debit": "1 Gbit/s"
+    },
+    "3TV": {
+      "nom": "Grade 3TV (10 Gbit/s)",
+      "cable": "Câble grade 3TV catégorie 6A F/FTP (4 paires blindées)",
+      "prise": "Prise RJ45 catégorie 6A blindée (STP)",
+      "connecteur": "Connecteur RJ45 catégorie 6A STP grade 3TV",
+      "cordon": "Cordon de brassage RJ45 catégorie 6A S/FTP",
+      "debit": "10 Gbit/s"
+    }
+  },
+  "grade_minimum": "2TV",
+  "min_rj45_coffret": 4,
+  "min_sejour": 2,
+  "min_par_nb_pieces": [
+    {
+      "pieces_max": 1,
+      "autres_pieces": 0
+    },
+    {
+      "pieces_max": 2,
+      "autres_pieces": 1
+    },
+    {
+      "pieces_max": 99,
+      "autres_pieces": 2
+    }
+  ],
+  "types_pieces": {
+    "Séjour": {
+      "principale": true
+    },
+    "Chambre": {
+      "principale": true
+    },
+    "Bureau": {
+      "principale": true
+    },
+    "Salle à manger": {
+      "principale": true
+    },
+    "Cuisine": {
+      "principale": false
+    },
+    "Salle de bain": {
+      "principale": false
+    },
+    "WC": {
+      "principale": false
+    },
+    "Entrée / couloir": {
+      "principale": false
+    },
+    "Garage / atelier": {
+      "principale": false
+    },
+    "Cellier / buanderie": {
+      "principale": false
+    },
+    "Extérieur": {
+      "principale": false
+    },
+    "Gaine / sans exigence": {
+      "principale": false
+    },
+    "Autre": {
+      "principale": false
+    }
+  },
+  "longueur_max_m": 90,
+  "liaisons_batiment": {
+    "cuivre": {
+      "nom": "Câble Ethernet pour l'extérieur, enterré",
+      "cable": "Câble Ethernet {grade} pour l'extérieur, enterrable (gaine PE, 4 paires)",
+      "gaine": true
+    },
+    "fibre": {
+      "nom": "Fibre optique enterrée",
+      "cable": "Câble fibre optique pour l'extérieur, enterrable (préconnecté conseillé)",
+      "gaine": true
+    },
+    "wifi": {
+      "nom": "Pont Wi-Fi extérieur",
+      "cable": "",
+      "gaine": false
+    }
+  },
+  "longueur_interieure_min_m": 3,
+  "taille_couronne_m": 100,
+  "marge_cable_pct": 10,
+  "tailles_switch": [
+    5,
+    8,
+    16,
+    24
+  ],
+  "sorties_repartiteur_tv": [
+    4,
+    8
+  ],
+  "taille_bandeau": 4,
+  "notes": [
+    "Chaque prise RJ45 doit être reliée par son propre câble au coffret (câblage en étoile).",
+    "Chaque prise de communication doit être placée à proximité d'une prise de courant.",
+    "Le coffret de communication s'installe dans la gaine technique du logement, à côté du tableau électrique.",
+    "Prévoir des prises de courant dans le coffret pour la box et le switch (alimentées depuis le tableau électrique).",
+    "Respecter le rayon de courbure des câbles (environ 8 fois leur diamètre) et la séparation avec les câbles électriques."
+  ],
+  "notes_batiment": [
+    "Bâtiment séparé : une seule liaison depuis le coffret jusqu'à un switch posé dans le bâtiment, puis ses prises en étoile depuis ce switch.",
+    "Le câble réseau passe dans sa propre gaine enterrée (TPC verte, grillage avertisseur vert), jamais dans la gaine rouge des câbles électriques."
+  ]
+}
