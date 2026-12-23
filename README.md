@@ -9,6 +9,10 @@ différentiels, dessine le schéma unifilaire et sort la liste du matériel.
 > Il ne remplace ni un électricien, ni la norme NF C 15-100, ni l'attestation Consuel. Faites vérifier les résultats
 > par un professionnel avant tous travaux. Logiciel fourni « tel quel », sans garantie.
 
+## Nouveautés 0.17.8
+
+- Le schéma du tableau s'affiche comme une image : il ne reste plus vide sur certains navigateurs.
+
 ## Nouveautés 0.17.7
 
 - Triphasé avec divisionnaire : les phases du divisionnaire sont accordées avec la maison. Sa phase la plus chargée
