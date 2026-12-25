@@ -18,14 +18,14 @@ def test_tableau_une_rangee_par_rangee_d_etiquettes():
 
 
 def test_coffret_un_connecteur_par_prise():
-    pieces = [PieceReseau("Séjour", "Séjour", rj45=2, tv=1), PieceReseau("Chambre Emma", "Chambre", rj45=1),
+    pieces = [PieceReseau("Séjour", "Séjour", rj45=2, tv=1), PieceReseau("Chambre Léa", "Chambre", rj45=1),
               PieceReseau("Extérieur", "Extérieur", rj45=0, poe=2)]
     res = calculer_reseau(pieces, OptionsReseau(grade="2TV"))
     svg = svg_coffret(res, "Essai")
     assert res.bandeau >= 6 and f"Bandeau de brassage · {res.bandeau} connecteurs" in svg
     assert "DTIo" in svg and "Répartiteur TV" in svg and "2 PoE" in svg
-    assert ">Emma<" in svg
-    assert _abrege("Salle de Bain") == "SdB" and _abrege("Salle de sport") == "Sport" and _abrege("Chambre Jordan") == "Jordan"
+    assert ">Léa<" in svg
+    assert _abrege("Salle de Bain") == "SdB" and _abrege("Salle de sport") == "Sport" and _abrege("Chambre Hugo") == "Hugo"
 
 
 def test_detail_au_clic_et_visionneuse():

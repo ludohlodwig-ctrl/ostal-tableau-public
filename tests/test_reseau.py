@@ -74,7 +74,7 @@ def test_gaine_verte_pour_le_reseau_du_jardin():
 
 
 def _atelier(**kw):
-    pieces = [PieceReseau("Séjour", "Séjour", 2, 0, 0, 12), PieceReseau("Chambre Jordan", "Chambre", 1, 0, 0, 15),
+    pieces = [PieceReseau("Séjour", "Séjour", 2, 0, 0, 12), PieceReseau("Chambre Hugo", "Chambre", 1, 0, 0, 15),
               PieceReseau("Bureau", "Bureau", 1, 0, 0, 10),
               PieceReseau("Atelier mécanique", "Garage / atelier", 2, 0, 1, 30, batiment_separe=True),
               PieceReseau("Salle de sport", "Autre", 1, 0, 0, 38, batiment_separe=True)]

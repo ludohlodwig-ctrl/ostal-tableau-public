@@ -12,11 +12,11 @@ def test_renommer_partout():
         "diag_circuits": pd.DataFrame([{"Repère": "3", "Pièce": "Chambre 1"}]),
         "positions": {"chambre 1|prise|C4||0": [10, 20], "séjour|lumiere|C1||0": [5, 5]},
     }
-    nouvel, compte = renommer_projet(etat, "Chambre 1", "Chambre  Jordan")
+    nouvel, compte = renommer_projet(etat, "Chambre 1", "Chambre  Hugo")
     assert compte == {"besoins": 2, "reseau": 1, "pieces": 1, "diag_circuits": 1}
-    assert list(nouvel["besoins"]["Pièce"]) == ["Chambre Jordan", "Chambre Jordan", "Séjour"]
+    assert list(nouvel["besoins"]["Pièce"]) == ["Chambre Hugo", "Chambre Hugo", "Séjour"]
     assert nouvel["pieces"].iloc[0]["Surface (m²)"] == 12
-    assert "chambre jordan|prise|C4||0" in nouvel["positions"] and "séjour|lumiere|C1||0" in nouvel["positions"]
+    assert "chambre hugo|prise|C4||0" in nouvel["positions"] and "séjour|lumiere|C1||0" in nouvel["positions"]
     assert list(etat["besoins"]["Pièce"])[0] == "Chambre 1"          # l'état d'origine n'est pas modifié
 
 

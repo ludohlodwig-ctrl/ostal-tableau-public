@@ -156,7 +156,7 @@ GENRES_PORT = {"donnees": "prise RJ45 (données)", "tv": "prise TV (sur RJ45)", 
 
 
 def _abrege(nom: str) -> str:
-    """Nom de pièce en 7 lettres au plus : « Chambre Emma » → « Emma », « Salle de bain » → « SdB »."""
+    """Nom de pièce en 7 lettres au plus : « Chambre Léa » → « Léa », « Salle de bain » → « SdB »."""
     mots = nom.split()
     bas = nom.lower()
     if bas.startswith("salle de bain") or bas.startswith("salle d'eau"):
