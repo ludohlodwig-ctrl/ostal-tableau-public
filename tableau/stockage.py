@@ -48,12 +48,43 @@ def dossier_sauvegardes() -> Path | None:
     return base / NOM_DOSSIER if base.exists() else None
 
 
+def sauvegarde_prevue() -> bool:
+    """Une copie datée est attendue seulement si la variable OSTAL_SAUVEGARDE_DISQUE est réglée."""
+    return bool(os.environ.get("OSTAL_SAUVEGARDE_DISQUE"))
+
+
+def copies_datees(dossier: Path, nom: str) -> list[Path]:
+    """Copies « nom_AAAA-MM-JJ_HHMMSS.json » de ce nom exact, de la plus ancienne à la plus récente.
+    « Ma_maison » ne doit pas ramasser les copies de « Ma_maison_plain-pied »."""
+    motif = re.compile(re.escape(nom) + r"_\d{4}-\d{2}-\d{2}_\d{6}\.json")
+    return sorted(f for f in dossier.iterdir() if motif.fullmatch(f.name))
+
+
 def dossier_documents() -> Path | None:
     racine = os.environ.get("OSTAL_DOCUMENTS")
     if not racine:
         return None
     base = Path(racine)
     return base / NOM_DOSSIER if base.exists() else None
+
+
+def copier_sur_disque(nom: str, texte: str) -> Path | None:
+    """Copie datée sur le disque de sauvegarde (projet, ou prix personnels) ; None si elle n'a pas pu se faire."""
+    sauvegarde = None
+    dossier = dossier_sauvegardes()
+    if dossier is not None:
+        try:
+            dossier.mkdir(parents=True, exist_ok=True)
+            copie = dossier / f"{nom}_{datetime.now():%Y-%m-%d_%H%M%S}.json"
+            provisoire = copie.with_suffix(".tmp")
+            provisoire.write_text(texte, encoding="utf-8")
+            provisoire.replace(copie)
+            sauvegarde = copie
+            for vieux in copies_datees(dossier, nom)[:-GARDER_SAUVEGARDES]:
+                vieux.unlink(missing_ok=True)
+        except OSError:
+            pass                            # copie impossible (sauvegarde reste None), ou ménage remis à la prochaine fois
+    return sauvegarde
 
 
 def enregistrer_projet(donnees: dict) -> tuple[Path, Path | None]:
@@ -64,19 +95,7 @@ def enregistrer_projet(donnees: dict) -> tuple[Path, Path | None]:
     tmp = chemin.with_suffix(".tmp")
     tmp.write_text(texte, encoding="utf-8")
     tmp.replace(chemin)
-    sauvegarde = None
-    dossier = dossier_sauvegardes()
-    if dossier is not None:
-        try:
-            dossier.mkdir(parents=True, exist_ok=True)
-            sauvegarde = dossier / f"{nom}_{datetime.now():%Y-%m-%d_%H%M%S}.json"
-            sauvegarde.write_text(texte, encoding="utf-8")
-            anciennes = sorted(dossier.glob(f"{nom}_*.json"))
-            for vieux in anciennes[:-GARDER_SAUVEGARDES]:
-                vieux.unlink(missing_ok=True)
-        except OSError:
-            sauvegarde = None
-    return chemin, sauvegarde
+    return chemin, copier_sur_disque(nom, texte)
 
 
 def signature(nom: str) -> float | None:

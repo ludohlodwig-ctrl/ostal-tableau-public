@@ -1,4 +1,4 @@
-# ⚡ Ostal Tableau (version 0.16.0)
+# ⚡ Ostal Tableau (version 0.17.9)
 
 Configurateur de tableau électrique pour particulier : tu indiques les appareils à protéger,
 le logiciel déduit les circuits, les disjoncteurs, les sections de câble, les interrupteurs
@@ -8,6 +8,13 @@ différentiels, dessine le schéma unifilaire et sort la liste du matériel.
 > ⚠️ **Avertissement** : Ostal est une aide pour préparer un projet de maison et d'installation électrique.
 > Il ne remplace ni un électricien, ni la norme NF C 15-100, ni l'attestation Consuel. Faites vérifier les résultats
 > par un professionnel avant tous travaux. Logiciel fourni « tel quel », sans garantie.
+
+## Nouveautés 0.17.9 : sauvegardes plus sûres
+
+- Le ménage des copies datées ne confond plus deux noms qui commencent pareil (« Ma maison » et « Ma maison plain-pied ») :
+  30 copies sont gardées pour chaque projet.
+- Tes prix personnels du chiffrage ont aussi leur copie datée (`prix_personnels_…json`).
+- Si la copie datée ne peut pas se faire (disque absent, plein…), un avertissement s'affiche après l'enregistrement.
 
 ## Nouveautés 0.17.8
 

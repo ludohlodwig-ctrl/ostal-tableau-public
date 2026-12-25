@@ -41,6 +41,54 @@ def test_sans_disque_d(tmp_path, monkeypatch):
     assert stockage.ranger_document("X", b"%PDF") is None
 
 
+def test_copies_un_nom_court_ne_touche_pas_aux_noms_plus_longs(tmp_path, monkeypatch):
+    monkeypatch.setenv("OSTAL_TABLEAU_PROJETS", str(tmp_path / "projets"))
+    monkeypatch.setenv("OSTAL_SAUVEGARDE_DISQUE", str(tmp_path))
+    d = tmp_path / stockage.NOM_DOSSIER
+    d.mkdir()
+    for nom, nombre in (("Ma_maison", 32), ("Ma_maison_plain-pied", 28), ("Ma_maison_plain-pied_variante", 3)):
+        for i in range(nombre):
+            (d / f"{nom}_2026-01-01_{100000 + i}.json").write_text("{}", encoding="utf-8")
+    _, copie = stockage.enregistrer_projet({"nom": "Ma maison"})
+    assert copie.exists() and stockage.copies_datees(d, "Ma_maison")[-1] == copie
+    assert [len(stockage.copies_datees(d, n)) for n in
+            ("Ma_maison", "Ma_maison_plain-pied", "Ma_maison_plain-pied_variante")] == [30, 28, 3]
+
+
+def test_copie_manquee_signalee_a_l_ecran(tmp_path, monkeypatch):
+    from pathlib import Path
+    from streamlit.testing.v1 import AppTest
+    monkeypatch.setenv("OSTAL_TABLEAU_PROJETS", str(tmp_path / "projets"))
+    monkeypatch.setenv("OSTAL_SAUVEGARDE_DISQUE", str(tmp_path / "absent"))
+    appli = AppTest.from_file(str(Path(__file__).resolve().parent.parent / "app.py"), default_timeout=60).run()
+    next(b for b in appli.button if "Enregistrer" in b.label).click().run()
+    assert not appli.exception
+    assert any("copie datée" in w.value for w in appli.warning)
+    assert len(stockage.lister_projets()) == 1
+    monkeypatch.setenv("OSTAL_SAUVEGARDE_DISQUE", str(tmp_path))
+    next(b for b in appli.button if "Enregistrer" in b.label).click().run()
+    assert not any("copie datée" in w.value for w in appli.warning)
+
+
+def test_prix_personnels_copies_sur_le_disque(tmp_path, monkeypatch):
+    from pathlib import Path
+    from streamlit.testing.v1 import AppTest
+    monkeypatch.setenv("OSTAL_TABLEAU_PROJETS", str(tmp_path / "projets"))
+    monkeypatch.setenv("OSTAL_SAUVEGARDE_DISQUE", str(tmp_path))
+    appli = AppTest.from_file(str(Path(__file__).resolve().parent.parent / "app.py"), default_timeout=60).run()
+    module = next(r for r in appli.radio if any("Chiffrage" in o for o in r.options))
+    module.set_value(next(o for o in module.options if "Chiffrage" in o)).run()
+    next(b for b in appli.button if "Enregistrer mes prix" in b.label).click().run()
+    assert not appli.exception
+    copies = stockage.copies_datees(tmp_path / stockage.NOM_DOSSIER, "prix_personnels")
+    assert len(copies) == 1
+    assert copies[0].read_bytes() == (tmp_path / "projets" / "prix_personnels.json").read_bytes()
+    assert any("Prix enregistrés" in s.value for s in appli.success) and not any("copie datée" in w.value for w in appli.warning)
+    monkeypatch.setenv("OSTAL_SAUVEGARDE_DISQUE", str(tmp_path / "absent"))
+    next(b for b in appli.button if "Enregistrer mes prix" in b.label).click().run()
+    assert any("copie datée" in w.value for w in appli.warning)
+
+
 def test_plan_positions_et_fond():
     import base64, io
     from PIL import Image

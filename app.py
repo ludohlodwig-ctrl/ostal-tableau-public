@@ -30,9 +30,9 @@ from tableau.reseau import (OptionsReseau, PieceReseau, calculer_reseau, charger
 from tableau.schema import generer_svg
 import streamlit.components.v1 as composants
 from tableau.vue_face import html_zoomable, svg_brassage, svg_cablage, svg_coffret, svg_rj45, svg_tableau
-from tableau.stockage import (dossier_projets, dossier_sauvegardes, enregistrer_projet,
+from tableau.stockage import (copier_sur_disque, dossier_projets, dossier_sauvegardes, enregistrer_projet,
                               lire_projet, lister_projets, mettre_a_la_corbeille, nom_fichier, ranger_document,
-                              signature)
+                              sauvegarde_prevue, signature)
 
 REGLES = charger_regles()
 APPAREILS = REGLES["appareils"]
@@ -425,6 +425,9 @@ with st.sidebar:
             ss_.fichier, ss_.signature = cible, signature(ss_.nom_projet)
             ss_.pop("confirmer_ecrasement", None)
             st.success(f"Enregistré : {chemin.name}" + (f"\n\nCopie : {sauvegarde.parent}" if sauvegarde else ""))
+            if sauvegarde is None and sauvegarde_prevue():
+                st.warning("Le projet est enregistré, mais la copie datée n'a pas pu se faire : disque de sauvegarde "
+                           "absent, plein ou débranché.")
     if ss_.get("confirmer_ecrasement") and change_ailleurs:
         st.error("Enregistrer maintenant remplacerait les changements faits ailleurs. Clique encore sur "
                  "« Enregistrer » pour écraser quand même, ou recharge le projet.")
@@ -904,8 +907,14 @@ def page_chiffrage():
             for r in prix:
                 r["prix"] = float(nouveaux.get(r["id"], r["prix"]))
             enregistrer_prix(FICHIER_PRIX, prix)
-            st.success("Prix enregistrés (utilisés pour tous les projets).")
+            copie = copier_sur_disque(FICHIER_PRIX.stem, FICHIER_PRIX.read_text(encoding="utf-8"))
+            st.session_state.prix_enregistres = "sans_copie" if copie is None and sauvegarde_prevue() else "ok"
             st.rerun()
+        etat = st.session_state.pop("prix_enregistres", None)          # affiché après le rechargement de la page
+        if etat:
+            st.success("Prix enregistrés (utilisés pour tous les projets).")
+        if etat == "sans_copie":
+            st.warning("La copie datée de tes prix n'a pas pu se faire : disque de sauvegarde absent, plein ou débranché.")
 
 
 # ---------------------------------------------------------------- diagnostic
