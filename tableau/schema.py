@@ -107,6 +107,6 @@ def generer_svg(res: Resultat, titre: str = "Tableau électrique") -> str:
         p.append(f'<rect x="{xl}" y="{yl - 11}" width="14" height="14" fill="{coul}" fill-opacity="0.3" stroke="{coul}"/>')
         p.append(_txt(xl + 20, yl, f"Type {t}", 11))
         xl += 85
-    p.append(_txt(largeur - MARGE, yl, "Prototype Ostal Tableau – à faire valider", 10, ancre="end", couleur="#999"))
+    p.append(_txt(largeur - MARGE, yl, "Prototype Bordéo Tableau – à faire valider", 10, ancre="end", couleur="#999"))
     p.append("</svg>")
     return "\n".join(p)

@@ -1,11 +1,11 @@
-﻿# Ostal Tableau - installation sous Windows
+﻿# Bordéo Tableau - installation sous Windows
 # Lancer depuis le dossier du projet :
 #   powershell -ExecutionPolicy Bypass -File .\installer.ps1
 
 $ErrorActionPreference = "Stop"
 Set-Location -Path $PSScriptRoot
 
-Write-Host "=== Ostal Tableau : installation ===" -ForegroundColor Cyan
+Write-Host "=== Bordéo Tableau : installation ===" -ForegroundColor Cyan
 
 # 1. Python
 $py = Get-Command py -ErrorAction SilentlyContinue

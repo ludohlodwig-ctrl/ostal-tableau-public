@@ -1,13 +1,17 @@
-# ⚡ Ostal Tableau (version 0.17.9)
+# ⚡ Bordéo Tableau (version 0.19.0)
 
 Configurateur de tableau électrique pour particulier : tu indiques les appareils à protéger,
 le logiciel déduit les circuits, les disjoncteurs, les sections de câble, les interrupteurs
 différentiels, dessine le schéma unifilaire et sort la liste du matériel.
 
 
-> ⚠️ **Avertissement** : Ostal est une aide pour préparer un projet de maison et d'installation électrique.
+> ⚠️ **Avertissement** : Bordéo est une aide pour préparer un projet de maison et d'installation électrique.
 > Il ne remplace ni un électricien, ni la norme NF C 15-100, ni l'attestation Consuel. Faites vérifier les résultats
 > par un professionnel avant tous travaux. Logiciel fourni « tel quel », sans garantie.
+
+## Nouveautés 0.19.0 : Ostal devient Bordéo
+
+- Le logiciel et toute la famille s'appellent maintenant **Bordéo**. Les projets et leurs dossiers ne changent pas.
 
 ## Nouveautés 0.17.9 : sauvegardes plus sûres
 
@@ -109,8 +113,8 @@ Résumé établi d'après le code et les tests ; les versions exactes ne sont pa
 - **Matériel** : câbles avec marge et nombre de couronnes de fil, terre comprise ; circuits extérieurs en gaine enterrée
   (gaine TPC rouge et grillage avertisseur) ; alertes triées entre vraies alertes et simples informations.
 - **Pièces** : type « Gaine / sans exigence » pour l'ascenseur et les locaux techniques dans le contrôle des pièces.
-- **Famille Ostal** : démarrage plus rapide (bibliothèques préchargées), raccourci installable sur téléphone (icône et
-  manifeste), et avertissement si le projet a été modifié ailleurs (par exemple par Ostal Plan) avant d'enregistrer.
+- **Famille Bordéo** : démarrage plus rapide (bibliothèques préchargées), raccourci installable sur téléphone (icône et
+  manifeste), et avertissement si le projet a été modifié ailleurs (par exemple par Bordéo Plan) avant d'enregistrer.
 
 ## Installation (Windows)
 
@@ -120,7 +124,7 @@ Résumé établi d'après le code et les tests ; les versions exactes ne sont pa
    powershell -ExecutionPolicy Bypass -File .\installer.ps1
    ```
 3. Lancer l'application : double-clic sur `lancer.bat` (sans fenêtre noire ; le navigateur s'ouvre sur http://localhost:8510).
-   Pour l'arrêter : `arreter.bat`, ou le bouton Arrêter de la tuile dans le portail Ostal.
+   Pour l'arrêter : `arreter.bat`, ou le bouton Arrêter de la tuile dans le portail Bordéo.
 
 ## Ce que fait le prototype
 
@@ -220,6 +224,6 @@ ni les notices des fabricants, ni le contrôle du Consuel.
 
 ## Licence
 
-Ostal est distribué sous la licence **PolyForm Noncommercial 1.0.0** (fichier `LICENSE`) : vous pouvez l'utiliser,
+Bordéo est distribué sous la licence **PolyForm Noncommercial 1.0.0** (fichier `LICENSE`) : vous pouvez l'utiliser,
 le modifier et le partager gratuitement pour un usage **non commercial**. Toute utilisation commerciale demande
 l'accord de l'auteur. Les bibliothèques fournies gardent leur propre licence (par exemple three.js, sous licence MIT).

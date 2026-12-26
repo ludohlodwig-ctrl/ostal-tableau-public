@@ -381,8 +381,8 @@ def dossier_pdf(nom: str, installation, regles: dict, svg_schema, reseau=None, s
         installation, svg_schema = {"Principal": installation}, {"Principal": svg_schema}
     principal = installation["Principal"]
     pdf = _nouveau_pdf()
-    pdf.set_title(f"{nom} – Ostal Tableau")
-    pdf.set_creator("Ostal Tableau")
+    pdf.set_title(f"{nom} – Bordéo Tableau")
+    pdf.set_creator("Bordéo Tableau")
 
     # Page de garde
     pdf.add_page()
@@ -414,7 +414,7 @@ def dossier_pdf(nom: str, installation, regles: dict, svg_schema, reseau=None, s
     _tableau(pdf, ["Élément", "Valeur"], resume, (70, 190))
     pdf.ln(6)
     pdf.set_font("Ostal", size=9)
-    pdf.multi_cell(0, 5, "Document de préparation établi avec Ostal Tableau. Il ne remplace ni le texte de la norme "
+    pdf.multi_cell(0, 5, "Document de préparation établi avec Bordéo Tableau. Il ne remplace ni le texte de la norme "
                          "NF C 15-100, ni les notices des fabricants, ni le contrôle du Consuel, ni un diagnostic officiel.")
 
     # Tableaux

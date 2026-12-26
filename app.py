@@ -89,7 +89,7 @@ MODULES = {"electricite": "⚡ Électricité", "reseau": "🌐 Réseau multiméd
            "consuel": "✅ Préparer le Consuel", "carnet": "🧰 Carnet d'entretien"}
 
 _ICONE = Path(__file__).parent / "assets" / "ostal-tableau.png"
-st.set_page_config(page_title="Ostal Tableau", page_icon=str(_ICONE) if _ICONE.exists() else "⚡", layout="wide")
+st.set_page_config(page_title="Bordéo Tableau", page_icon=str(_ICONE) if _ICONE.exists() else "⚡", layout="wide")
 
 # Téléphone : la page de Streamlit n'a pas de manifeste ; sans lui, Chrome installe un raccourci avec un nom et une icône
 # au hasard (il prenait celle d'Ostal Garage). On ajoute le nôtre (static/, servi par Streamlit sous /app/static/).
@@ -359,7 +359,7 @@ init_etat()
 
 # ---------------------------------------------------------------- barre latérale
 with st.sidebar:
-    st.title("⚡ Ostal Tableau")
+    st.title("⚡ Bordéo Tableau")
     st.caption(f"Version {__version__} – règles : {REGLES['version_norme']}")
     module = st.radio("Module", list(MODULES.values()), key="module")
     st.session_state.nom_projet = st.text_input("Nom du projet", st.session_state.nom_projet)
@@ -411,7 +411,7 @@ with st.sidebar:
     else:                                   # projet jamais ouvert sous ce nom, mais un fichier existe déjà
         change_ailleurs = sig_disque is not None
     if change_ailleurs:
-        st.warning("Le projet enregistré sur le disque a changé depuis que tu l'as ouvert (par exemple par Ostal Plan). "
+        st.warning("Le projet enregistré sur le disque a changé depuis que tu l'as ouvert (par exemple par Bordéo Plan). "
                    "Recharge-le pour récupérer ces changements avant d'enregistrer.")
         if st.button("🔄 Recharger depuis le disque", width="stretch"):
             ss_.a_charger = lire_projet(dossier_projets() / f"{cible}.json")
@@ -892,9 +892,9 @@ def page_chiffrage():
     c1.download_button("🛒 Liste de courses (CSV)", csv_courses(lignes), file_name=f"{nom}_liste_de_courses.csv", mime="text/csv")
     c2.download_button("Budget prévisionnel (CSV)", csv_budget(st.session_state.nom_projet, lignes),
                        file_name=f"{nom}_budget_chantier.csv", mime="text/csv",
-                       help="Une ligne par catégorie (Logement), à reporter dans Ostal Budget.")
+                       help="Une ligne par catégorie (Logement), à reporter dans Bordéo Budget.")
     st.caption("Prix indicatifs TTC du matériel seul (sans main-d'œuvre, sans le coffret de communication s'il est fourni). "
-               "Ostal Budget n'a pas encore de rubrique « dépenses prévues » : le chiffrage n'y est pas envoyé "
+               "Bordéo Budget n'a pas encore de rubrique « dépenses prévues » : le chiffrage n'y est pas envoyé "
                "automatiquement, pour ne pas fausser le solde.")
     with st.expander("Modifier les prix unitaires"):
         df = pd.DataFrame([{"id": r["id"], "Catégorie": r["categorie"], "Article": r["nom"], "Prix (€)": float(r["prix"]),

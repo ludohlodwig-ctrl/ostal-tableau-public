@@ -218,5 +218,5 @@ def csv_budget(nom: str, lignes: list[LigneChiffrage]) -> bytes:
     for cat, v in totaux(lignes).items():
         if cat != "Total" and v:
             w.writerow([date.today().isoformat(), f"Chantier {nom} – {cat.lower()}", "Logement",
-                        f"{v:.2f}".replace(".", ","), "Chiffrage Ostal Tableau (prévisionnel)"])
+                        f"{v:.2f}".replace(".", ","), "Chiffrage Bordéo Tableau (prévisionnel)"])
     return sortie.getvalue().encode("utf-8-sig")

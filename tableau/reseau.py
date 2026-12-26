@@ -326,7 +326,7 @@ def generer_svg_reseau(res: ResultatReseau, titre: str = "Réseau multimédia") 
         p.append(_txt(cx, y + 60, " + ".join(details), 12, ancre="middle", couleur=coul))
         if pc.longueur_m > 90:
             p.append(_txt(cx, y + 80, "⚠ longueur > 90 m", 11, "bold", "middle", "#c0392b"))
-    p.append(_txt(largeur - 30, hauteur - 14, "Prototype Ostal Tableau – à faire valider", 10, ancre="end", couleur="#999"))
+    p.append(_txt(largeur - 30, hauteur - 14, "Prototype Bordéo Tableau – à faire valider", 10, ancre="end", couleur="#999"))
     p.append("</svg>")
     return "\n".join(p)
 
